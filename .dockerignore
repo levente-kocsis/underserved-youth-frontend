@@ -1,0 +1,18 @@
+.git
+node_modules
+dist
+.venv
+backend/.venv
+*.local
+.env
+backend/.env
+
+# raw shapefile + intermediate conversion artifacts: only the final .pmtiles is needed,
+# and it's copied explicitly in the Dockerfile.
+data/*.shp
+data/*.shx
+data/*.dbf
+data/*.cpg
+data/*.prj
+data/tiles/*.geojson
+data/tiles/*.mbtiles

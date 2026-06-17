@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: theme("fontFamily.sans");
+}
+
+.lau-tooltip .maplibregl-popup-content {
+  background-color: theme("colors.immersive-blue-black");
+  color: white;
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+}
+
+.lau-tooltip .maplibregl-popup-tip {
+  border-top-color: theme("colors.immersive-blue-black");
+  border-bottom-color: theme("colors.immersive-blue-black");
+}

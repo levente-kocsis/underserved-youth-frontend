@@ -1,0 +1,23 @@
+# Containerized version of scripts/build-tiles.sh, for machines without gdal/tippecanoe
+# installed locally.
+#
+# Build:  docker build -f scripts/Dockerfile.tiles -t uy-tile-builder .
+# Run:    docker run --rm -v "$(pwd)/data:/work/data" uy-tile-builder
+FROM ubuntu:24.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gdal-bin \
+    tippecanoe \
+    python3 \
+    python3-pip \
+    python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir pmtiles
+ENV PATH="/opt/venv/bin:${PATH}"
+
+WORKDIR /work
+COPY scripts/build-tiles.sh scripts/build-tiles.sh
+RUN chmod +x scripts/build-tiles.sh
+
+ENTRYPOINT ["scripts/build-tiles.sh"]
